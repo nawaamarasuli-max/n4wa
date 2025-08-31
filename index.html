@@ -1,0 +1,149 @@
+<!--
+Website Romantis: Nawa → Lia
+Dengan background foto Lia + ending panjang (surat cinta digital)
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untuk Lia dari Nawa</title>
+  <style>
+    :root{
+      --text:#fff;--muted:#ddd;--accent:#ff8fb3;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:system-ui,Segoe UI,Roboto,sans-serif;}
+    body{color:var(--text);overflow:hidden}
+    
+    .bg{
+      position:fixed;inset:0;
+      background:url('bg.jpg') center/cover no-repeat;
+      filter:brightness(.5) blur(2px);
+      z-index:0;
+    }
+    
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1}
+
+    .wrap{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:20px;text-align:center}
+    .card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border-radius:20px;padding:28px;max-width:720px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+    h1{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+    h2{font-size:clamp(20px,3vw,28px);margin-bottom:10px;color:var(--accent)}
+    p{margin:10px 0;font-size:18px;line-height:1.6}
+
+    .btns{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    button{padding:12px 18px;border:none;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s;font-size:16px}
+    button.primary{background:var(--accent);color:#201022}
+    button.secondary{background:#ffffff20;color:var(--text)}
+    button:hover{transform:translateY(-2px);opacity:.9}
+
+    .screen{display:none}
+    .screen.active{display:block;animation:fade .6s ease}
+
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* typing effect */
+    .typing{border-right:.12em solid var(--accent);white-space:pre-wrap;overflow:hidden;animation:blink 1s infinite}
+    @keyframes blink{50%{border-color:transparent}}
+
+    /* hearts */
+    .hearts{position:fixed;inset:0;pointer-events:none;z-index:5}
+    .hearts span{position:absolute;bottom:-40px;font-size:20px;animation:rise var(--t) linear forwards;left:var(--x)}
+    @keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <main class="card">
+      <section class="screen active" id="s1">
+        <h1>Hai, Lia ✨</h1>
+        <h2>Ada sesuatu yang mau aku bilang…</h2>
+        <p>Klik tombol di bawah ini ya. 😄</p>
+        <div class="btns">
+          <button class="primary" onclick="go('s2')">Mulai ➜</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s2">
+        <h1>Jujur ya…</h1>
+        <p id="typing"></p>
+        <div class="btns">
+          <button class="primary" onclick="go('s3')">Lanjut</button>
+          <button class="secondary" onclick="go('s1')">Balik</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s3">
+        <h1>💌 Pertanyaan penting</h1>
+        <p>Kamu mau nggak jadi pacar aku? 🥺❤️</p>
+        <div class="btns">
+          <button class="primary" onclick="celebrate(); go('s4')">Aku mau jadi pacar kamu ❤️</button>
+          <button class="secondary" onclick="go('s5')">Kita temenan dulu ya 😊</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s4">
+        <h1>YESSS! Lia ❤️</h1>
+        <div style="text-align:left">
+          <p>Lia, makasih udah mau nerima aku. Dari awal kenal, aku ngerasa ada sesuatu yang beda dalam dirimu. Aku bahagia banget bisa kenal sama kamu.</p>
+          <p>Aku janji bakal selalu ada buat kamu, dalam senyum maupun sedihmu. Aku mau kita bukan cuma saling sayang, tapi juga saling dukung dalam setiap langkah hidup.</p>
+          <p>Semoga hubungan kita ini bisa jadi awal cerita panjang yang indah. Aku nggak butuh apa-apa lagi, selain bisa jalanin hari-hari bareng kamu.</p>
+          <p>Dari hati terdalam, aku bilang: aku sayang banget sama kamu. Dari Nawa, untuk Lia, hari ini dan selamanya. ❤️</p>
+        </div>
+        <div class="btns">
+          <button class="primary" onclick="go('s1')">Ulang dari awal</button>
+        </div>
+      </section>
+
+      <section class="screen" id="s5">
+        <h1>🌼 Nggak apa-apa, Lia</h1>
+        <p>Yang penting aku udah jujur sama perasaan aku. Aku tetap seneng banget bisa kenal sama kamu, dan aku bakal selalu jadi teman baikmu.</p>
+        <div class="btns">
+          <button class="primary" onclick="go('s1')">Ulang dari awal</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const go = id => {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if(id==='s2') typeText();
+    };
+
+    // typing effect
+    const text = 'Aku udah lama nyimpen ini… tapi aku nggak bisa terus diem. Jadi aku mau jujur ke kamu.';
+    let i=0;
+    function typeText(){
+      i=0;
+      const el=document.getElementById('typing');
+      el.textContent='';
+      const interval=setInterval(()=>{
+        el.textContent+=text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(interval);
+      },50);
+    }
+
+    // hearts
+    const hearts = document.getElementById('hearts');
+    function addHeart(){
+      const el=document.createElement('span');
+      el.textContent = Math.random()>.5 ? '💖' : '💗';
+      el.style.setProperty('--x', Math.random()*100+'%');
+      el.style.setProperty('--dx', (Math.random()*80-40)+'px');
+      el.style.setProperty('--t', (6+Math.random()*6)+'s');
+      hearts.appendChild(el);
+      setTimeout(()=>el.remove(), 12000);
+    }
+    function celebrate(){ for(let i=0;i<16;i++) addHeart(); }
+    setInterval(()=>{ if(document.visibilityState==='visible') addHeart(); }, 1200);
+  </script>
+</body>
+</html>
